@@ -1,2 +1,3 @@
-// Barrel export for @configurator
-export {};
+export { ConfiguratorCanvas, Scene } from "./scene";
+export { ProceduralFurniture } from "./models";
+export { useFurnitureModel } from "./hooks";

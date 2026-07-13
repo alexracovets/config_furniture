@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Catalog model definition — TV stand / тумба (перша референс-модель).
+
+  Як додати нову модель:
+  1. Скопіюй цей файл → data/models/<model-id>.xml
+  2. Зміни model/@id, name, default dimensions, layout tree, materials
+  3. Зареєструй model-id у data/catalog.json (список доступних моделей)
+
+  Brain (TS) читає ці XML як шаблони → будує runtime LayoutTree → Eyes (R3F) лише малює.
+  Manufacturing export = той самий schema + order meta (price, customer, timestamp).
+-->
+<FurnitureModel id="stand-wood-white-01" schemaVersion="1.0" category="tv-stand" family="stand">
+  <Meta>
+    <Name lang="en">TV Stand Wood / White</Name>
+    <Name lang="lt">TV spintelė medis / balta</Name>
+    <Name lang="uk">Тумба під ТВ дерево / біла</Name>
+    <Description lang="en">
+      Low TV stand: left door, center open niche, right stacked drawers.
+      Light wood carcass, matte white fronts, white metal legs.
+    </Description>
+    <Thumbnail src="/models/stand-wood-white-01/thumb.jpg" />
+    <Tags>
+      <Tag>tv-stand</Tag>
+      <Tag>door</Tag>
+      <Tag>niche</Tag>
+      <Tag>drawers</Tag>
+    </Tags>
+  </Meta>
+
+  <!-- Overall outer dimensions (mm). Internal clear sizes derived by Brain using panelThickness. -->
+  <Dimensions unit="mm">
+    <Width min="900" max="2400" default="1600" step="10" />
+    <Height min="400" max="700" default="500" step="10" />
+    <Depth min="350" max="500" default="400" step="10" />
+    <PanelThickness default="18" />
+    <BackPanelThickness default="8" />
+    <RevealGap default="2" />
+  </Dimensions>
+
+  <!--
+    Layout is a TREE (see UPDATED.STAND.pdf), not a flat width list.
+    Top-level pattern: equalOuterFreeMiddle → left ≈ right, middle free within limits.
+    IDs: S{col}_{row} for leaf sections; G* for groups.
+  -->
+  <Layout>
+    <Columns pattern="equalOuterFreeMiddle" count="3">
+      <!-- Left: single door column -->
+      <Section id="S1_1" role="door" contentType="door" widthRatio="2" widthMm="640">
+        <Constraints widthMin="300" widthMax="600" heightMin="300" heightMax="1000" />
+        <Door type="hinged" hingeSide="left" handle="none" pushToOpen="true" />
+      </Section>
+
+      <!-- Middle: open niche -->
+      <Section id="S2_1" role="niche" contentType="open" widthRatio="1" widthMm="320">
+        <Constraints widthMin="200" widthMax="600" heightMin="200" heightMax="1000" />
+        <OpenNiche shelves="0" showBack="true" />
+      </Section>
+
+      <!-- Right: drawer stack (nested vertical group, max 3 rows product-wide) -->
+      <Group id="G3" role="drawer-stack" widthRatio="2" widthMm="640" pattern="equalRows">
+        <Constraints widthMin="300" widthMax="800" />
+        <Rows count="2">
+          <Section id="S3_1" role="drawer" contentType="drawer" heightRatio="1" heightMm="200">
+            <Constraints heightMin="200" heightMax="400" />
+            <Drawer handle="none" pushToOpen="true" />
+          </Section>
+          <Section id="S3_2" role="drawer" contentType="drawer" heightRatio="1" heightMm="200">
+            <Constraints heightMin="200" heightMax="400" />
+            <Drawer handle="none" pushToOpen="true" />
+          </Section>
+        </Rows>
+      </Group>
+    </Columns>
+  </Layout>
+
+  <!-- Structural parts for manufacturing + R3F mesh mapping (Eyes reads part/@meshId) -->
+  <Structure>
+    <Carcass>
+      <Part id="top" meshId="Top_Panel" materialRef="mat.wood.body" />
+      <Part id="bottom" meshId="Bottom_Panel" materialRef="mat.wood.body" />
+      <Part id="side-left" meshId="Side_L" materialRef="mat.wood.body" />
+      <Part id="side-right" meshId="Side_R" materialRef="mat.wood.body" />
+      <Part id="back" meshId="Back_Panel" materialRef="mat.wood.body" />
+      <Part id="divider-left" meshId="Divider_L" materialRef="mat.wood.body" />
+      <Part id="divider-right" meshId="Divider_R" materialRef="mat.wood.body" />
+    </Carcass>
+
+    <Fronts>
+      <Part id="door-left" meshId="Left_Door" sectionRef="S1_1" materialRef="mat.front.white" />
+      <Part id="drawer-top" meshId="Drawer_Top_Right" sectionRef="S3_1" materialRef="mat.front.white" />
+      <Part id="drawer-bottom" meshId="Drawer_Bottom_Right" sectionRef="S3_2" materialRef="mat.front.white" />
+    </Fronts>
+
+    <Base type="metal-frame-legs">
+      <Part id="support-frame" meshId="Support_Frame" materialRef="mat.metal.white" />
+      <Legs count="4" shape="cylinder" insetMm="25">
+        <Leg id="leg-fl" meshId="Leg_FL" materialRef="mat.metal.white" footMaterialRef="mat.foot.black" />
+        <Leg id="leg-fr" meshId="Leg_FR" materialRef="mat.metal.white" footMaterialRef="mat.foot.black" />
+        <Leg id="leg-bl" meshId="Leg_BL" materialRef="mat.metal.white" footMaterialRef="mat.foot.black" />
+        <Leg id="leg-br" meshId="Leg_BR" materialRef="mat.metal.white" footMaterialRef="mat.foot.black" />
+      </Legs>
+      <LegHeight defaultMm="120" minMm="80" maxMm="180" />
+    </Base>
+  </Structure>
+  <ColorSets default="set.wood-white">
+    <ColorSet id="set.wood-white" name="Wood / White">
+      <Slot role="body" materialRef="mat.wood.body" />
+      <Slot role="front" materialRef="mat.front.white" />
+      <Slot role="metal" materialRef="mat.metal.white" />
+      <Slot role="foot" materialRef="mat.foot.black" />
+    </ColorSet>
+    <ColorSet id="set.wood-anthracite" name="Wood / Anthracite">
+      <Slot role="body" materialRef="mat.wood.body" />
+      <Slot role="front" materialRef="mat.front.anthracite" />
+      <Slot role="metal" materialRef="mat.metal.black" />
+      <Slot role="foot" materialRef="mat.foot.black" />
+    </ColorSet>
+  </ColorSets>
+
+  <!-- Local material dictionary for this model (global catalog may override via config.json) -->
+  <Materials>
+    <Material id="mat.wood.body" type="board" finish="veneer" code="WOOD-OAK-LIGHT" label="Light oak" />
+    <Material id="mat.front.white" type="board" finish="matte-lacquer" code="FRONT-WHITE-MATTE" label="Matte white" />
+    <Material id="mat.front.anthracite" type="board" finish="matte-lacquer" code="FRONT-ANTH-MATTE" label="Matte anthracite" />
+    <Material id="mat.metal.white" type="metal" finish="powder-coat" code="METAL-WHITE" label="White metal" />
+    <Material id="mat.metal.black" type="metal" finish="powder-coat" code="METAL-BLACK" label="Black metal" />
+    <Material id="mat.foot.black" type="plastic" finish="matte" code="FOOT-BLACK" label="Black foot" />
+  </Materials>
+
+  <!-- Pricing hooks — Brain computes; Eyes never prices -->
+  <Pricing>
+    <BasePrice currency="EUR" value="0" />
+    <Rules>
+      <Rule type="area" materialRole="body" unit="m2" />
+      <Rule type="area" materialRole="front" unit="m2" />
+      <Rule type="edgebanding" unit="m" />
+      <Rule type="fittings" />
+      <Rule type="complexityMultiplier" default="1.0" />
+    </Rules>
+  </Pricing>
+
+  <!-- R3F Eyes hints (optional; ignore if procedural geometry used) -->
+  <Render>
+    <Geometry mode="procedural" />
+    <Camera defaultDistance="2.4" targetY="0.25" />
+    <Lod levels="1" />
+  </Render>
+</FurnitureModel>

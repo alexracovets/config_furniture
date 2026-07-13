@@ -5,16 +5,15 @@
 ## Стек
 
 - **Next.js** (App Router) — увага: у цьому проекті нестандартна версія Next.js, перед написанням коду звіряйся з `node_modules/next/dist/docs/`.
-- **shadcn/ui** — базові UI-примітиви.
 - **React Three Fiber (R3F)** + drei — 3D-сцена конфігуратора.
 - **Zustand** — глобальний стан.
 - **TypeScript** (strict).
 
 ## Головні принципи
 
-1. **Atomic Design** для звичайних (2D / DOM) компонентів.
-2. Конфігуратор (R3F / 3D) живе **в окремій папці** й не змішується з atomic-компонентами.
-3. Типи, хуки, стор, стилі та ін. — кожне у **своїй окремій папці**.
+1. **Atomic Design** для звичайних (2D / DOM) UI-компонентів — у `src/ui/components/`.
+2. Конфігуратор (R3F / 3D) живе **в окремій папці** й не змішується з UI.
+3. Типи, хуки, стор, brain — кожне у **своїй окремій папці**.
 4. Усі імпорти — тільки через **barrel-alias** (напр. `@atoms`), без шляху до конкретного файлу.
 
 ## Структура каталогів
@@ -22,22 +21,24 @@
 ```
 app/                      # Next.js App Router (роутинг, layout, page) — у корені, поза src
 public/                   # статика (favicon.ico, svg, зображення)
+data/                     # XML-моделі, catalog.json
 src/
-├── components/           # Atomic Design — звичайні DOM-компоненти
-│   ├── atoms/            #   базові елементи (Button, Input, Icon)
-│   ├── molecules/        #   комбінації атомів (Field, Card)
-│   ├── organisms/        #   складені блоки (Header, Sidebar)
-│   └── templates/        #   компонування сторінок
-├── ui/                   # shadcn/ui примітиви (генеровані)
-├── configurator/         # R3F / 3D — ізольовано від atomic
+├── ui/                   # увесь UI (DOM)
+│   ├── components/       #   Atomic Design
+│   │   ├── atoms/        #     базові елементи (Button, Input, Icon)
+│   │   ├── molecules/    #     комбінації атомів (Field, Card)
+│   │   ├── organisms/    #     складені блоки (Header, Sidebar)
+│   │   └── templates/    #     компонування сторінок
+│   └── styles/           #   globals.css, теми, токени
+├── configurator/         # R3F / 3D — ізольовано від UI
 │   ├── scene/            #   Canvas, освітлення, камера, controls
-│   ├── models/           #   3D-моделі меблів
-│   ├── controls/         #   UI-контроли конфігуратора
+│   ├── models/           #   3D-рендерери меблів
+│   ├── controls/         #   3D-контроли конфігуратора
 │   └── hooks/            #   3D-специфічні хуки
+├── brain/                # бізнес-логіка без React/Three (parse, geometry, pricing…)
 ├── store/                # Zustand-стори
 ├── hooks/                # загальні React-хуки
 ├── types/                # TypeScript типи та інтерфейси
-├── styles/               # глобальні стилі, теми, токени (globals.css тут, не в app)
 ├── lib/                  # утиліти, хелпери, константи
 └── config/               # конфіги застосунку
 ```
@@ -54,10 +55,10 @@ import type { Furniture } from "@types";
 
 // ❌ неправильно
 import { Button } from "@atoms/Button";
-import { Button } from "@/components/atoms/Button/Button";
+import { Button } from "@/ui/components/atoms/Button/Button";
 ```
 
-Приклад `src/components/atoms/index.ts`:
+Приклад `src/ui/components/atoms/index.ts`:
 
 ```ts
 export * from "./Button";
@@ -72,16 +73,17 @@ export * from "./Icon";
   "compilerOptions": {
     "paths": {
       "@/*":            ["./src/*"],
-      "@atoms":         ["./src/components/atoms"],
-      "@molecules":     ["./src/components/molecules"],
-      "@organisms":     ["./src/components/organisms"],
-      "@templates":     ["./src/components/templates"],
+      "@atoms":         ["./src/ui/components/atoms"],
+      "@molecules":     ["./src/ui/components/molecules"],
+      "@organisms":     ["./src/ui/components/organisms"],
+      "@templates":     ["./src/ui/components/templates"],
       "@ui":            ["./src/ui"],
+      "@styles":        ["./src/ui/styles"],
       "@configurator":  ["./src/configurator"],
+      "@brain":         ["./src/brain"],
       "@store":         ["./src/store"],
       "@hooks":         ["./src/hooks"],
       "@types":         ["./src/types"],
-      "@styles":        ["./src/styles"],
       "@lib":           ["./src/lib"],
       "@config":        ["./src/config"]
     }
@@ -99,6 +101,7 @@ export * from "./Icon";
 
 ## Межі (boundaries)
 
-- `configurator/` **не імпортує** з `components/atoms|molecules|...` і навпаки; спільне виноситься в `ui/` або `lib/`.
+- `configurator/` **не імпортує** з `ui/components/...` і навпаки; спільне виноситься в `lib/` або `@styles`.
 - `atoms` не залежать від `molecules/organisms` (Atomic Design — залежності лише «знизу вгору»).
-- Стан — тільки через `@store`; не тримати бізнес-логіку в компонентах.
+- Стан — тільки через `@store`; не тримати бізнес-логіку в UI-компонентах.
+- `brain/` — чистий TypeScript, без React / Three.js.

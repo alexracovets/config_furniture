@@ -1,0 +1,1 @@
+export { ProceduralFurniture } from "./ProceduralFurniture";

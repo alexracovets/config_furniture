@@ -1,2 +1,16 @@
-// Barrel export for @types
-export {};
+export type {
+  ColorSet,
+  ContentType,
+  FurnitureBase,
+  FurnitureDimensions,
+  FurnitureModel,
+  FurnitureStructure,
+  LayoutColumn,
+  LayoutGroup,
+  LayoutSection,
+  LayoutTree,
+  MaterialDef,
+  RenderMesh,
+  StructurePart,
+  Vec3,
+} from "./furniture.types";

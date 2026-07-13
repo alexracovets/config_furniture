@@ -1,0 +1,65 @@
+"use client";
+
+import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
+import { useEffect } from "react";
+import { useFurnitureModel } from "../hooks";
+import { ProceduralFurniture } from "../models";
+
+const DEFAULT_MODEL_ID = "stand-wood-white-01";
+
+/** Scene graph: lighting, controls, XML-driven model. No business logic. */
+export function Scene() {
+  const { status, model, meshes, centerY, error } =
+    useFurnitureModel(DEFAULT_MODEL_ID);
+
+  useEffect(() => {
+    if (status === "error" && error) {
+      console.error("[Scene] Failed to load furniture model:", error);
+    }
+  }, [status, error]);
+
+  return (
+    <>
+      <color attach="background" args={["#e8e6e1"]} />
+      <fog attach="fog" args={["#e8e6e1", 8, 18]} />
+
+      <ambientLight intensity={0.45} />
+      <directionalLight
+        castShadow
+        position={[4, 6, 3]}
+        intensity={1.15}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-far={20}
+        shadow-camera-left={-4}
+        shadow-camera-right={4}
+        shadow-camera-top={4}
+        shadow-camera-bottom={-4}
+      />
+      <directionalLight position={[-3, 2, -2]} intensity={0.35} />
+
+      <Environment preset="apartment" environmentIntensity={0.35} />
+
+      <OrbitControls
+        makeDefault
+        target={[0, centerY, 0]}
+        minPolarAngle={0.2}
+        maxPolarAngle={Math.PI / 2 - 0.05}
+        minDistance={1.2}
+        maxDistance={6}
+        enablePan={false}
+      />
+
+      {status === "ready" && model && (
+        <ProceduralFurniture modelId={model.id} meshes={meshes} />
+      )}
+
+      <ContactShadows
+        position={[0, 0.001, 0]}
+        opacity={0.45}
+        scale={6}
+        blur={2.5}
+        far={4}
+      />
+    </>
+  );
+}

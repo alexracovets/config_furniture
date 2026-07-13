@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "currency": "EUR",
+  "locales": ["en", "lt"],
+  "models": [
+    {
+      "id": "stand-wood-white-01",
+      "xml": "/data/models/stand-wood-white-01.xml",
+      "enabled": true,
+      "featured": true
+    }
+  ],
+  "contentLimits": {
+    "widthMm": {
+      "open": { "min": 200, "max": 600 },
+      "door": { "min": 300, "max": 600 },
+      "drawer": { "min": 300, "max": 800 }
+    },
+    "heightMm": {
+      "open": { "min": 200, "max": 1000 },
+      "door": { "min": 300, "max": 1000 },
+      "drawerFront": { "min": 200, "max": 400 },
+      "maxRows": 3,
+      "maxRowHeight": 1000,
+      "presets": { "small": 200, "medium": 300, "large": 400 }
+    }
+  },
+  "snapPatterns": [
+    "equalSplit",
+    "halfSplit",
+    "equalThirds",
+    "equalQuarters",
+    "equalOuterFreeMiddle",
+    "halfPlusTwoQuarters",
+    "twoQuartersPlusHalf",
+    "halfLockedNested"
+  ]
+}

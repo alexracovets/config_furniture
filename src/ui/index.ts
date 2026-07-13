@@ -1,2 +1,1 @@
-// Barrel export for @ui
-export {};
+export * from "./components";
