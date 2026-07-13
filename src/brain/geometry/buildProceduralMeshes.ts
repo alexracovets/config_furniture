@@ -3,7 +3,10 @@ import type { FurnitureModel, RenderMesh } from "@types";
 const MM = 0.001;
 
 /** Placeholder hex until textures arrive — keyed by material id from XML. */
-const MATERIAL_PREVIEW: Record<string, { color: string; roughness: number; metalness: number }> = {
+const MATERIAL_PREVIEW: Record<
+  string,
+  { color: string; roughness: number; metalness: number }
+> = {
   "mat.wood.body": { color: "#cbb79a", roughness: 0.7, metalness: 0 },
   "mat.front.white": { color: "#f2f2f0", roughness: 0.55, metalness: 0 },
   "mat.front.anthracite": { color: "#3a3a3a", roughness: 0.55, metalness: 0 },
@@ -135,14 +138,10 @@ export function buildProceduralMeshes(model: FurnitureModel): RenderMesh[] {
       colWidths.slice(0, i + 1).reduce((a, b) => a + b, 0) +
       i * t +
       t / 2;
-    const part =
-      i === 0
-        ? carcassById["divider-left"]
-        : i === 1
-          ? carcassById["divider-right"]
-          : undefined;
+    const leftCol = layout.columns[i]!;
+    const rightCol = layout.columns[i + 1]!;
     pushBox(
-      part?.meshId ?? `Divider_${i}`,
+      `Divider_${leftCol.id}__${rightCol.id}`,
       [t, innerH, D - backT],
       [x, bodyY + t + innerH / 2, backT / 2],
       bodyMat,

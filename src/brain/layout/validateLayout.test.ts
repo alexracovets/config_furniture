@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateWidthNode, isValidWidthLayout } from "./validateLayout";
+import { validateWidthNode, isValidWidthLayout } from "./validateLayout.ts";
 import type { WidthNode } from "./types.ts";
 
 test("accepts a valid door+niche+drawer half-plus-two-quarters layout at 1600mm", () => {

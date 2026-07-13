@@ -1,6 +1,6 @@
-import { effectiveWidthLimitMm } from "./widthLimits";
-import { matchWidthPattern } from "./patterns";
-import type { WidthNode } from "./types";
+import { effectiveWidthLimitMm } from "./widthLimits.ts";
+import { matchWidthPattern } from "./patterns.ts";
+import type { WidthNode } from "./types.ts";
 
 export type LayoutViolation = {
   nodeId: string;

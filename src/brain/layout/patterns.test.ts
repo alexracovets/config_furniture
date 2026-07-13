@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { initEqualSplit, matchWidthPattern } from "./patterns";
+import { initEqualSplit, matchWidthPattern } from "./patterns.ts";
 
 test("initEqualSplit produces N equal ratios summing to 1", () => {
   for (const count of [1, 2, 3, 4, 5]) {
