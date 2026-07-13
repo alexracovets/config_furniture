@@ -1,9 +1,10 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
 import { useConfiguratorView } from "@hooks";
 import { Scene } from "./Scene";
+
+const SCENE_BG = "#e8e6e1";
 
 export function ConfiguratorCanvas() {
   // Read outside <Canvas>: React context does not cross the r3f renderer boundary.
@@ -20,11 +21,12 @@ export function ConfiguratorCanvas() {
         alpha: false,
         powerPreference: "high-performance",
       }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(SCENE_BG, 1);
+      }}
       camera={{ position: [2.4, 1.15, 2.6], fov: 35, near: 0.1, far: 50 }}
     >
-      <Suspense fallback={null}>
-        <Scene showDimensions={showDimensions} />
-      </Suspense>
+      <Scene showDimensions={showDimensions} />
     </Canvas>
   );
 }

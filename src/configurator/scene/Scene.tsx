@@ -1,13 +1,14 @@
 "use client";
 
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
-import { useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import { buildDimensionAnnotations } from "@brain";
 import { useFurnitureModel } from "../hooks";
 import { DimensionOverlay, ProceduralFurniture } from "../models";
 import { CameraSafeArea } from "./CameraSafeArea";
 
 const DEFAULT_MODEL_ID = "stand-wood-white-01";
+const SCENE_BG = "#e8e6e1";
 
 type SceneProps = {
   showDimensions?: boolean;
@@ -33,8 +34,8 @@ export function Scene({ showDimensions = false }: SceneProps) {
     <>
       <CameraSafeArea />
 
-      <color attach="background" args={["#e8e6e1"]} />
-      <fog attach="fog" args={["#e8e6e1", 8, 18]} />
+      <color attach="background" args={[SCENE_BG]} />
+      <fog attach="fog" args={[SCENE_BG, 8, 18]} />
 
       <ambientLight intensity={0.45} />
       <directionalLight
@@ -50,7 +51,10 @@ export function Scene({ showDimensions = false }: SceneProps) {
       />
       <directionalLight position={[-3, 2, -2]} intensity={0.35} />
 
-      <Environment preset="apartment" environmentIntensity={0.35} />
+      {/* Environment suspends while HDR loads — keep it isolated so the rest of the scene stays visible. */}
+      <Suspense fallback={null}>
+        <Environment preset="apartment" environmentIntensity={0.35} />
+      </Suspense>
 
       <OrbitControls
         makeDefault
@@ -66,7 +70,9 @@ export function Scene({ showDimensions = false }: SceneProps) {
         <>
           <ProceduralFurniture modelId={model.id} meshes={meshes} />
           {showDimensions && (
-            <DimensionOverlay annotations={dimensionAnnotations} />
+            <Suspense fallback={null}>
+              <DimensionOverlay annotations={dimensionAnnotations} />
+            </Suspense>
           )}
         </>
       )}

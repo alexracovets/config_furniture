@@ -3,7 +3,6 @@
 import { Box, Layers, Palette, Ruler, Settings2 } from "lucide-react";
 import { useConfiguratorView } from "@hooks";
 import {
-  Label,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -18,10 +17,9 @@ import {
 } from "@ui";
 
 const PLACEHOLDER_SECTIONS = [
-  { title: "Dimensions", icon: Ruler, hint: "Width, height, depth" },
-  { title: "Layout", icon: Layers, hint: "Sections & modules" },
-  { title: "Materials", icon: Palette, hint: "Color sets" },
-  { title: "Base / Legs", icon: Box, hint: "Frame & feet" },
+  { title: "Layout", icon: Layers },
+  { title: "Materials", icon: Palette },
+  { title: "Base / Legs", icon: Box },
 ] as const;
 
 /** Config panel shell — no business logic yet. */
@@ -47,6 +45,19 @@ export function ConfiguratorSidebar() {
           <SidebarGroupLabel>Model</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
+              <SidebarMenuItem>
+                <div className="flex h-8 items-center gap-2 rounded-md px-2 text-sm text-sidebar-foreground">
+                  <Ruler className="size-4 shrink-0" />
+                  <span className="min-w-0 flex-1 truncate">Dimensions</span>
+                  <Switch
+                    id="show-dimensions"
+                    checked={showDimensions}
+                    onCheckedChange={setShowDimensions}
+                    aria-label="Show dimensions"
+                  />
+                </div>
+              </SidebarMenuItem>
+
               {PLACEHOLDER_SECTIONS.map((section) => (
                 <SidebarMenuItem key={section.title}>
                   <SidebarMenuButton tooltip={section.title}>
@@ -56,25 +67,6 @@ export function ConfiguratorSidebar() {
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>View</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <div className="flex items-center justify-between px-2 py-1.5">
-              <Label
-                htmlFor="show-dimensions"
-                className="text-sm font-normal text-sidebar-foreground"
-              >
-                Show dimensions
-              </Label>
-              <Switch
-                id="show-dimensions"
-                checked={showDimensions}
-                onCheckedChange={setShowDimensions}
-              />
-            </div>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>

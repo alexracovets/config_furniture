@@ -1,6 +1,7 @@
 "use client";
 
-import { Line, RoundedBox, Text } from "@react-three/drei";
+import { Line, Text } from "@react-three/drei";
+import { Suspense } from "react";
 import type { DimensionAnnotation } from "@types";
 
 const LINE_COLOR = "#8f8d89";
@@ -10,11 +11,7 @@ const BADGE_SECONDARY = "#8a8884";
 const BADGE_HEIGHT_M = 0.026;
 const BADGE_PAD_M = 0.014;
 const FONT_SIZE_M = 0.016;
-// Must stay >= BADGE_HEIGHT_M so the pill radius (height/2) never exceeds
-// half the box depth — RoundedBoxGeometry produces degenerate/NaN vertices
-// (and can crash the WebGL context) when radius > min(width, height, depth) / 2.
-const BADGE_DEPTH_M = BADGE_HEIGHT_M;
-const BADGE_RADIUS_M = BADGE_HEIGHT_M / 2;
+const BADGE_DEPTH_M = 0.004;
 
 type BadgeProps = {
   annotation: DimensionAnnotation;
@@ -27,20 +24,19 @@ function Badge({ annotation }: BadgeProps) {
   // Rough monospace-ish width estimate; good enough for 2-3 digit values.
   const width = Math.max(
     text.length * FONT_SIZE_M * 0.62 + BADGE_PAD_M * 2,
-    BADGE_DEPTH_M,
+    BADGE_HEIGHT_M,
   );
   const color =
     annotation.emphasis === "primary" ? BADGE_PRIMARY : BADGE_SECONDARY;
 
   return (
     <group position={annotation.labelPosition}>
-      <RoundedBox
-        args={[width, BADGE_HEIGHT_M, BADGE_DEPTH_M]}
-        radius={BADGE_RADIUS_M}
-        smoothness={2}
-      >
+      {/* Plain box — RoundedBox with radius ≈ half-depth produces degenerate
+          ExtrudeGeometry and can lose the WebGL context. */}
+      <mesh>
+        <boxGeometry args={[width, BADGE_HEIGHT_M, BADGE_DEPTH_M]} />
         <meshBasicMaterial color={color} transparent opacity={0.88} />
-      </RoundedBox>
+      </mesh>
       <Text
         position={[0, 0, BADGE_DEPTH_M / 2 + 0.0005]}
         fontSize={FONT_SIZE_M}
@@ -74,7 +70,11 @@ export function DimensionOverlay({ annotations }: DimensionOverlayProps) {
               opacity={0.9}
             />
           ))}
-          {!a.hideLabel && <Badge annotation={a} />}
+          {!a.hideLabel && (
+            <Suspense fallback={null}>
+              <Badge annotation={a} />
+            </Suspense>
+          )}
         </group>
       ))}
     </group>
