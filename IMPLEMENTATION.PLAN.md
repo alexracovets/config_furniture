@@ -100,13 +100,13 @@ R3F-канони:
 - [ ] P0.2 Підключити shadcn/ui за ARCHITECTURE.md
 - [ ] P0.3 Розширити `src/brain/`, `src/types/`, aliases у tsconfig
 - [ ] P0.4 Завантажувач catalog.json + parse model XML
-- [ ] P0.5 Unit-тести на pure brain (snap + limits)
+- [x] P0.5 Unit-тести на pure brain (snap + limits) — `node --test`, див. `src/brain/layout/*.test.ts`
 
 ### Phase 1 — Brain: Layout
-- [ ] P1.1 Типи LayoutTree (Group | Section leaf)
-- [ ] P1.2 Init equal split у parent group
-- [ ] P1.3 Snap engine (approved patterns зі STAND)
-- [ ] P1.4 Width validation за contentType
+- [x] P1.1 Типи LayoutTree (Group | Section leaf) — `src/brain/layout/types.ts` (WidthNode/WidthGroup/WidthLeaf)
+- [x] P1.2 Init equal split у parent group — `initEqualSplit()`
+- [x] P1.3 Patterns engine (approved patterns зі STAND) — `patterns.ts` (`matchWidthPattern`, реалізовано: equal-split/half-split/thirds/quarters/outer-free-middle/half+2quarters/half-locked-nested). Ще не покрито: drag→snap candidate generation (§8 step 2), grouping-стратегія для 5+ секцій.
+- [x] P1.4 Width validation за contentType — `validateLayout.ts` (`validateWidthNode`, рекурсивно, з `widthLimits.ts`)
 - [ ] P1.5 Height engine (max 3 rows, presets 200/300/400)
 - [ ] P1.6 Revalidate при зміні content type
 

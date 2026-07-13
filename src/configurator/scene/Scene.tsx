@@ -1,35 +1,31 @@
 "use client";
 
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
-import { Suspense, useEffect, useMemo } from "react";
-import { buildDimensionAnnotations } from "@brain";
-import { useFurnitureModel } from "../hooks";
+import { Suspense } from "react";
+import type { DimensionAnnotation, FurnitureModel, RenderMesh } from "@types";
 import { DimensionOverlay, ProceduralFurniture } from "../models";
 import { CameraSafeArea } from "./CameraSafeArea";
 
-const DEFAULT_MODEL_ID = "stand-wood-white-01";
 const SCENE_BG = "#e8e6e1";
 
 type SceneProps = {
+  status: "idle" | "loading" | "ready" | "error";
+  model: FurnitureModel | null;
+  meshes: RenderMesh[];
+  centerY: number;
+  dimensionAnnotations: DimensionAnnotation[];
   showDimensions?: boolean;
 };
 
-/** Scene graph: lighting, controls, XML-driven model. No business logic. */
-export function Scene({ showDimensions = false }: SceneProps) {
-  const { status, model, meshes, centerY, error } =
-    useFurnitureModel(DEFAULT_MODEL_ID);
-
-  useEffect(() => {
-    if (status === "error" && error) {
-      console.error("[Scene] Failed to load furniture model:", error);
-    }
-  }, [status, error]);
-
-  const dimensionAnnotations = useMemo(
-    () => (model ? buildDimensionAnnotations(model) : []),
-    [model],
-  );
-
+/** Scene graph: lighting, controls, model meshes. No business logic — model/meshes come from Brain via props. */
+export function Scene({
+  status,
+  model,
+  meshes,
+  centerY,
+  dimensionAnnotations,
+  showDimensions = false,
+}: SceneProps) {
   return (
     <>
       <CameraSafeArea />

@@ -1,1 +1,0 @@
-export { useFurnitureModel } from "./useFurnitureModel";

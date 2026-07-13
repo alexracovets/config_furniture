@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import type { CSSProperties } from "react";
 import { ConfiguratorSidebar } from "@organisms";
-import { ConfiguratorViewProvider } from "@hooks";
+import { ConfiguratorModelProvider, ConfiguratorViewProvider } from "@hooks";
 import { SidebarProvider, SidebarTrigger } from "@ui";
 import { useSidebarOverlayLeftPx } from "./useSidebarOverlayLeftPx";
 
@@ -68,11 +68,13 @@ export function ConfiguratorTemplate() {
         } as CSSProperties
       }
     >
-      <ConfiguratorViewProvider>
-        <SidebarProvider defaultOpen className="contents">
-          <ConfiguratorShell />
-        </SidebarProvider>
-      </ConfiguratorViewProvider>
+      <ConfiguratorModelProvider>
+        <ConfiguratorViewProvider>
+          <SidebarProvider defaultOpen className="contents">
+            <ConfiguratorShell />
+          </SidebarProvider>
+        </ConfiguratorViewProvider>
+      </ConfiguratorModelProvider>
     </div>
   );
 }

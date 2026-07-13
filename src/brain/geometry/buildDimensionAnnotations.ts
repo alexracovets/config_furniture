@@ -5,8 +5,6 @@ const MM = 0.001;
 const LINE_OFFSET_M = 0.06;
 /** Half-length of the perpendicular end ticks. */
 const TICK_M = 0.018;
-/** Badges float slightly in front of the fronts to avoid z-fighting. */
-const BADGE_Z_OFFSET_M = 0.012;
 
 function toCm(mm: number): number {
   return Math.round(mm / 10);
@@ -29,10 +27,7 @@ export function buildDimensionAnnotations(
   const bodyY = legHeight;
   const totalH = bodyY + H;
   const innerW = W - 2 * t;
-  const innerHMm = dim.height - 2 * dim.panelThickness;
-  const innerH = innerHMm * MM;
   const zFront = D / 2;
-  const zBadge = zFront + BADGE_Z_OFFSET_M;
 
   // Same split as buildProceduralMeshes.
   const ratios = layout.columns.map((col) => col.widthRatio);

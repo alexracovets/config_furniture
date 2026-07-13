@@ -3,3 +3,7 @@ export {
   ConfiguratorViewProvider,
   useConfiguratorView,
 } from "./useConfiguratorView";
+export {
+  ConfiguratorModelProvider,
+  useConfiguratorModel,
+} from "./useConfiguratorModel";

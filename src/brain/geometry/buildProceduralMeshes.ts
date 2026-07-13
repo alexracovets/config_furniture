@@ -136,7 +136,11 @@ export function buildProceduralMeshes(model: FurnitureModel): RenderMesh[] {
       i * t +
       t / 2;
     const part =
-      i === 0 ? carcassById["divider-left"] : carcassById["divider-right"];
+      i === 0
+        ? carcassById["divider-left"]
+        : i === 1
+          ? carcassById["divider-right"]
+          : undefined;
     pushBox(
       part?.meshId ?? `Divider_${i}`,
       [t, innerH, D - backT],
@@ -155,7 +159,7 @@ export function buildProceduralMeshes(model: FurnitureModel): RenderMesh[] {
 
     if (col.kind === "section" && col.contentType === "open") {
       pushBox(
-        "Niche_Floor",
+        `Niche_Floor_${col.id}`,
         [width - gap * 2, 0.002, D - backT - frontT],
         [cx, bodyY + t + 0.001, (backT - frontT) / 2],
         nicheMat,
