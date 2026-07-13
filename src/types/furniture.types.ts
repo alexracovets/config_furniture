@@ -98,6 +98,27 @@ export type FurnitureModel = {
   cameraDistance?: number;
 };
 
+/** One straight segment of a dimension ("tape measure") line, meter space. */
+export type DimensionSegment = {
+  start: Vec3;
+  end: Vec3;
+};
+
+/** Serializable dimension callout produced by Brain for Eyes to draw. */
+export type DimensionAnnotation = {
+  id: string;
+  /** Value shown in the badge, centimeters. */
+  valueCm: number;
+  /** Badge anchor point, meter space. */
+  labelPosition: Vec3;
+  /** Dimension line segments (main line + end ticks); empty for badge-only callouts. */
+  segments: DimensionSegment[];
+  /** primary = overall dims (line + badge), secondary = per-section badges. */
+  emphasis: "primary" | "secondary";
+  /** Line-only callouts (e.g. seam ticks) skip the value badge. */
+  hideLabel?: boolean;
+};
+
 /** Serializable mesh list produced by Brain for Eyes to draw. */
 export type RenderMesh =
   | {

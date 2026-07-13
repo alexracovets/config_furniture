@@ -1,14 +1,20 @@
 "use client";
 
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { buildDimensionAnnotations } from "@brain";
 import { useFurnitureModel } from "../hooks";
-import { ProceduralFurniture } from "../models";
+import { DimensionOverlay, ProceduralFurniture } from "../models";
+import { CameraSafeArea } from "./CameraSafeArea";
 
 const DEFAULT_MODEL_ID = "stand-wood-white-01";
 
+type SceneProps = {
+  showDimensions?: boolean;
+};
+
 /** Scene graph: lighting, controls, XML-driven model. No business logic. */
-export function Scene() {
+export function Scene({ showDimensions = false }: SceneProps) {
   const { status, model, meshes, centerY, error } =
     useFurnitureModel(DEFAULT_MODEL_ID);
 
@@ -18,8 +24,15 @@ export function Scene() {
     }
   }, [status, error]);
 
+  const dimensionAnnotations = useMemo(
+    () => (model ? buildDimensionAnnotations(model) : []),
+    [model],
+  );
+
   return (
     <>
+      <CameraSafeArea />
+
       <color attach="background" args={["#e8e6e1"]} />
       <fog attach="fog" args={["#e8e6e1", 8, 18]} />
 
@@ -50,7 +63,12 @@ export function Scene() {
       />
 
       {status === "ready" && model && (
-        <ProceduralFurniture modelId={model.id} meshes={meshes} />
+        <>
+          <ProceduralFurniture modelId={model.id} meshes={meshes} />
+          {showDimensions && (
+            <DimensionOverlay annotations={dimensionAnnotations} />
+          )}
+        </>
       )}
 
       <ContactShadows

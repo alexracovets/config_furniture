@@ -1,0 +1,1 @@
+export { ConfiguratorSidebar } from "./ConfiguratorSidebar";

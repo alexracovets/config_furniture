@@ -1,6 +1,8 @@
 export type {
   ColorSet,
   ContentType,
+  DimensionAnnotation,
+  DimensionSegment,
   FurnitureBase,
   FurnitureDimensions,
   FurnitureModel,

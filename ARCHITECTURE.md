@@ -29,6 +29,7 @@ src/
 │   │   ├── molecules/    #     комбінації атомів (Field, Card)
 │   │   ├── organisms/    #     складені блоки (Header, Sidebar)
 │   │   └── templates/    #     компонування сторінок
+│   ├── primitives/       #   shadcn/ui примітиви (генеровані)
 │   └── styles/           #   globals.css, теми, токени
 ├── configurator/         # R3F / 3D — ізольовано від UI
 │   ├── scene/            #   Canvas, освітлення, камера, controls

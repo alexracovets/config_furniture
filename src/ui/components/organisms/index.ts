@@ -1,2 +1,1 @@
-// Barrel export for @organisms
-export {};
+export * from "./ConfiguratorSidebar";
